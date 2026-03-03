@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnovice - profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Your Information</h2>
+        <h3>You have successfully created an account</h3>
+        <div id="user-info">
+            <!-- filled by script -->
+        </div>
+        <button id="logout">Log out</button>
+    </div>
+    <script>
+        const infoContainer = document.getElementById('user-info');
+        const stored = localStorage.getItem('tecnoviceuser');
+        if (stored) {
+            try {
+                const user = JSON.parse(stored);
+                infoContainer.innerHTML = `<p><strong>Name:</strong> ${user.fullname}</p>
+                                            <p><strong>Phone:</strong> ${user.phone}</p>
+                                            <p><strong>Email:</strong> ${user.email}</p>
+                                            <p><strong>Password:</strong> ${user.password}</p>`;
+            } catch (e) {
+                infoContainer.textContent = 'Error reading user data.';
+            }
+        } else {
+            infoContainer.textContent = 'No user information found.';
+        }
+
+        document.getElementById('logout').addEventListener('click', () => {
+            localStorage.removeItem('tecnoviceuser');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
